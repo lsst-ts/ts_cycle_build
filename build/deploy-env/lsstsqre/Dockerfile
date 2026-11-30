@@ -28,6 +28,7 @@ COPY --chown=${UID}:${GID} --chmod=0755 deploy-env/lsstsqre/setup_sal_env.sh ${H
 COPY --chown=${UID}:${GID} --chmod=0755 develop-env/scripts/checkout-repo.sh ${HOME}/.checkout_repo.sh
 COPY --chown=${UID}:${GID} --chmod=0755 common/wait_obsenv_sidecar.sh ${HOME}/.wait_obsenv_sidecar.sh
 COPY --chown=${UID}:${GID} --chmod=0644 common/conda_package_spec.sh ${HOME}/.conda_package_spec.sh
+COPY --chown=${UID}:${GID} --chmod=0644 deploy-env/lsstsqre/astroquery.cfg ${HOME}/.astropy/config/astroquery.cfg
 
 # Prepare workspace directories and install system packages
 RUN mkdir -p ${WORKDIR} && \
