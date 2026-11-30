@@ -22,26 +22,19 @@ RUN if [ -d "$HOME/.cache" ]; then \
     chown -R saluser:saluser "$HOME/.cache"; \
     fi
 
-COPY deploy-env/lsstsqre/startup.sh ${HOME}/.startup.sh
-COPY deploy-env/lsstsqre/setup_sal_env.sh ${HOME}/.setup_sal_env.sh
-COPY develop-env/scripts/checkout-repo.sh ${HOME}/.checkout_repo.sh
-COPY common/conda_package_spec.sh ${HOME}/.conda_package_spec.sh
-COPY common/wait_obsenv_sidecar.sh /home/saluser/.wait_obsenv_sidecar.sh
+# Copy entrypoint and helper scripts with proper ownership and permissions
+COPY --chown=${UID}:${GID} --chmod=0755 deploy-env/lsstsqre/startup.sh ${HOME}/.startup.sh
+COPY --chown=${UID}:${GID} --chmod=0755 deploy-env/lsstsqre/setup_sal_env.sh ${HOME}/.setup_sal_env.sh
+COPY --chown=${UID}:${GID} --chmod=0755 develop-env/scripts/checkout-repo.sh ${HOME}/.checkout_repo.sh
+COPY --chown=${UID}:${GID} --chmod=0755 common/wait_obsenv_sidecar.sh ${HOME}/.wait_obsenv_sidecar.sh
+COPY --chown=${UID}:${GID} --chmod=0644 common/conda_package_spec.sh ${HOME}/.conda_package_spec.sh
 
-# Create user and group
-RUN chown ${UID}:${GID} ${HOME}/.startup.sh && \
-  chown ${UID}:${GID} ${HOME}/.setup_sal_env.sh && \
-  chown ${UID}:${GID} ${HOME}/.checkout_repo.sh && \
-  chown ${UID}:${GID} ${HOME}/.conda_package_spec.sh && \
-  chown saluser:saluser /home/saluser/.wait_obsenv_sidecar.sh && \
-  chmod a+x ${HOME}/.startup.sh && \
-  chmod a+x ${HOME}/.setup_sal_env.sh && \
-  chmod a+x ${HOME}/.checkout_repo.sh && \
-  chmod a+x /home/saluser/.wait_obsenv_sidecar.sh && \
-  mkdir -p ${WORKDIR} && \
-  touch ${WORKDIR}/ospl_env.sh && \
-  chown -R ${UID}:${GID} ${WORKDIR} && \
-  dnf install -y git make gcc-c++ procps-ng which
+# Prepare workspace directories and install system packages
+RUN mkdir -p ${WORKDIR} && \
+    touch ${WORKDIR}/ospl_env.sh && \
+    chown -R ${UID}:${GID} ${HOME}/.astropy ${WORKDIR} && \
+    dnf install -y git make gcc-c++ procps-ng which && \
+    dnf clean all
 
 # Make sure that saluser can use the ping command
 RUN if [ -f "/bin/ping" ]; then \
