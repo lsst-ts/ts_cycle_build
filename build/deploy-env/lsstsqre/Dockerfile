@@ -90,6 +90,15 @@ RUN source ${HOME}/.setup_sal_env.sh && \
   conda install -y cython && \
   conda install -y pyopenssl
 
+COPY --chown=saluser:saluser --chmod=0644 deploy-env/lsstsqre/usercustomize.py ${HOME}/.usercustomize.py
+
+# TODO (SSW-3280): Remove workaround to astropy iers download if this is ever fixed.
+RUN source ${HOME}/.setup_sal_env.sh && \
+    USER_SITE=$(python -c "import site; print(site.getusersitepackages())") && \
+    mkdir -p "$USER_SITE" && \
+    mv ${HOME}/.usercustomize.py "$USER_SITE/usercustomize.py" && \
+    chown -R saluser:saluser /home/saluser/.local
+
 RUN source ${HOME}/.setup_sal_env.sh && \
   source ${HOME}/.conda_package_spec.sh && \
   ts_xml_spec=$(conda_package_spec ts-xml "${ts_xml}") && \
