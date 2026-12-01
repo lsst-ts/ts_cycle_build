@@ -8,6 +8,38 @@ Version History
 .. No new work should be required in order to complete this section.
 .. Below is an example of a_as_str vers_as_strion history format.
 
+Cycle 45 revision 2
+===================
+
+* Updated version of the following packages:
+
+  * ts_mtaos
+  * ts_ofc
+  * ts_watcher
+  * ts_eas
+  * ts_ess_m1m3
+  * ts_electrometer
+  * ts_ledprojector
+  * ts_vms_logger
+  * ts_config_ocs
+  * love_manager
+  * ts_logging_frontend
+  * ts_logging_and_reporting
+
+* Updated build definitions for the love/manager-static.
+
+* Updated build definitions for the love/manager.
+
+* Added vms_logger to cycle build.
+
+* Updates to the lsstsqre build:
+
+  * Cleaned up copying and resetting ownership and permission of files into the container.
+
+  * Added a ``usercustomize.py`` file which handles loading the astropy iers files and avoid downloading them contantly once they are outdated (see OBS-2118).
+
+  * Added a ``astroquery.cfg`` configuration pointing astroquery to the harvard mirror.
+
 Cycle 45 revision 1
 ===================
 
