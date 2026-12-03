@@ -1635,6 +1635,10 @@ services:
     image: ${hub}/nightreport:${CYCLE}${rev}
     <<: *base-nightreport
 
+  observatorystate:
+    image: ${hub}/observatorystate:${CYCLE}${rev}
+    <<: *base-observatorystate
+
   mtaos:
     image: ${hub}/mtaos:${CYCLE}${rev}
     <<: *base-mtaos
