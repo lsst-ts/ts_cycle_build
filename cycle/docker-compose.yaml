@@ -179,6 +179,21 @@ x-nightreport:
       cycle: ${CYCLE}
       ts_nightreport: ${ts_nightreport}
 
+x-observatorystate:
+  &base-observatorystate
+  build:
+    platforms:
+      - linux/amd64
+    tags:
+      - ${hub}/observatorystate:${CYCLE}
+    context: ../build/observatorystate
+    labels:
+      com.description: "Observatory State REST API image for cycle/revision ${CYCLE}${rev}."
+    args:
+      hub: ${hub}
+      cycle: ${CYCLE}
+      ts_observatorystate: ${ts_observatorystate}
+
 x-lsst_sims:
   &base-lsst_sims
   build:
@@ -1619,6 +1634,10 @@ services:
   nightreport:
     image: ${hub}/nightreport:${CYCLE}${rev}
     <<: *base-nightreport
+
+  observatorystate:
+    image: ${hub}/observatorystate:${CYCLE}${rev}
+    <<: *base-observatorystate
 
   mtaos:
     image: ${hub}/mtaos:${CYCLE}${rev}
