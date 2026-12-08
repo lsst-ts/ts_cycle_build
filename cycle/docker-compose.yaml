@@ -209,7 +209,7 @@ x-lsst_sims:
 
 x-base-deploy-lsstsqre-private:
   &base-deploy-lsstsqre-private
-  image: ts-dockerhub.lsst.org/deploy-sqre:${CYCLE}${rev}
+  image: rubincr.lsst.org/deploy-sqre:${CYCLE}${rev}
   build:
     context: ../build/
     dockerfile: ./deploy-env/lsstsqre/Dockerfile
@@ -226,7 +226,7 @@ x-base-deploy-lsstsqre-private:
     platforms:
       - linux/amd64
     tags:
-      - ts-dockerhub.lsst.org/deploy-sqre:${CYCLE}
+      - rubincr.lsst.org/deploy-sqre:${CYCLE}
 
 x-dimm:
   &base-dimm
@@ -349,6 +349,7 @@ x-love-manager:
     labels:
       com.description: "LOVE manager for cycle/revision ${CYCLE}${rev}."
     args:
+      hub: ${hub}
       love_manager: ${love_manager}
 
 x-love-manager-static:
@@ -362,6 +363,7 @@ x-love-manager-static:
     labels:
       com.description: "LOVE manager static for cycle/revision ${CYCLE}${rev}."
     args:
+      hub: ${hub}
       love_manager: ${love_manager}
 
 x-love-producer:
@@ -522,7 +524,7 @@ x-mtm1m3_sim:
     platforms:
       - linux/amd64
     tags:
-      - ts-dockerhub.lsst.org/mtm1m3_sim:${CYCLE}
+      - rubincr.lsst.org/mtm1m3_sim:${CYCLE}
 
 x-mtm1m3ts_sim:
   &base-mtm1m3ts_sim
@@ -538,7 +540,7 @@ x-mtm1m3ts_sim:
     platforms:
       - linux/amd64
     tags:
-      - ts-dockerhub.lsst.org/mtm1m3ts_sim:${CYCLE}
+      - rubincr.lsst.org/mtm1m3ts_sim:${CYCLE}
 
 x-vms_sim:
   &base-vms_sim
@@ -554,7 +556,7 @@ x-vms_sim:
     platforms:
       - linux/amd64
     tags:
-      - ts-dockerhub.lsst.org/vms_sim:${CYCLE}
+      - rubincr.lsst.org/vms_sim:${CYCLE}
 
 x-mtaircompressor:
   &base-mtaircompressor
@@ -655,7 +657,7 @@ x-ptg:
       ptg: ${ts_pointing_common}
     args:
       cycle: ${CYCLE}
-      hub: ${hub}
+      hub: ${proprietary_hub}
       rpm: 0:${ts_xml}-${ts_sal}.el9.x86_64
       ts_sal: ${ts_sal}
       ptg: ${ts_pointing_common}
@@ -1301,7 +1303,7 @@ services:
         PYTHON_VERSION: ${PYTHON_VERSION}
 
   deploy-conda-private:
-    image: ts-dockerhub.lsst.org/deploy-env:${CYCLE}
+    image: rubincr.lsst.org/deploy-env:${CYCLE}
     build:
       context: ../build/
       dockerfile: ./deploy-env/conda/Dockerfile
@@ -1316,7 +1318,7 @@ services:
         python_confluent_kafka: ${python_confluent_kafka}
         PYTHON_VERSION: ${PYTHON_VERSION}
       tags:
-        - ts-dockerhub.lsst.org/deploy-env:${CYCLE}${rev}
+        - rubincr.lsst.org/deploy-env:${CYCLE}${rev}
       platforms:
         - linux/amd64
 
@@ -1341,7 +1343,7 @@ services:
     <<: *base-deploy-lsstsqre-private
     
   deploy-crio:
-    image: ts-dockerhub.lsst.org/deploy-crio:${CYCLE}
+    image: rubincr.lsst.org/deploy-crio:${CYCLE}
     build:
       context: ../build/
       dockerfile: ./deploy-crio/Dockerfile
@@ -1529,8 +1531,8 @@ services:
     build:
       tags:
         - lsstts/conda_package_builder_aarch64:${CYCLE}${rev}
-        - ts-dockerhub.lsst.org/conda_package_builder_aarch64:${CYCLE}
-        - ts-dockerhub.lsst.org/conda_package_builder_aarch64:${CYCLE}${rev}
+        - rubincr.lsst.org/conda_package_builder_aarch64:${CYCLE}
+        - rubincr.lsst.org/conda_package_builder_aarch64:${CYCLE}${rev}
       context: ../build/
       dockerfile: ./conda_builder/Dockerfile
       labels:
