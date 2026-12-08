@@ -152,11 +152,11 @@ pipeline {
         }
 
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               source cycle/${params.env_file}
-              docker push ts-dockerhub.lsst.org/deploy-env:\${CYCLE}
-              docker push ts-dockerhub.lsst.org/deploy-env:\${CYCLE}\${rev}
+              docker push rubincr.lsst.org/deploy-env:\${CYCLE}
+              docker push rubincr.lsst.org/deploy-env:\${CYCLE}\${rev}
             """
           }
         }
@@ -186,7 +186,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push deploy-lsstsqre-private
             """
@@ -223,7 +223,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               export DOCKER_BUILDKIT=1
               for comp in \${CONDA_PACKAGES}; do
@@ -234,7 +234,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push --ignore-push-failures \${CONDA_PACKAGES}
             """
@@ -254,7 +254,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} ${params.component}
               """
@@ -262,7 +262,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push ${params.component}
             """
@@ -307,7 +307,7 @@ pipeline {
         def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} \${CAMSPEC_GENCAM}
               """
@@ -315,7 +315,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push \${CAMSPEC_GENCAM}
             """
@@ -334,7 +334,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} deploy-crio
               """
@@ -342,7 +342,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push deploy-crio
             """
@@ -361,7 +361,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} mtm1m3_sim
               """
@@ -369,7 +369,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push mtm1m3_sim
             """
@@ -388,7 +388,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} mtm1m3ts_sim
               """
@@ -396,7 +396,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push mtm1m3ts_sim
             """
@@ -415,7 +415,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} vms_sim
               """
@@ -423,7 +423,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push vms_sim
             """
@@ -473,7 +473,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               export DOCKER_BUILDKIT=0
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} mtaos
@@ -482,7 +482,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push mtaos
             """
@@ -497,7 +497,7 @@ pipeline {
       steps {
         script {
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh"""
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build oods
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build atoods ccoods mtoods wfoods
@@ -507,7 +507,7 @@ pipeline {
         }
         script {
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh"""
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push oods atoods ccoods mtoods wfoods
               """
@@ -527,7 +527,7 @@ pipeline {
           def cacheOption = params.set_cache_option ? "--no-cache" : ""
 
           withEnv(["HOME=${env.WORKSPACE}"]) {
-            docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+            docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
               sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml build ${cacheOption} scriptqueue
               """
@@ -535,7 +535,7 @@ pipeline {
           }
         }
         script {
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               docker compose --env-file cycle/${params.env_file} -f cycle/docker-compose.yaml push scriptqueue
             """
@@ -636,14 +636,14 @@ pipeline {
 
               cd build/obs_env_sidecar/
 
-              docker build ${cacheOption} . -t ts-dockerhub.lsst.org/obs_env_sidecar:latest
+              docker build ${cacheOption} . -t rubincr.lsst.org/obs_env_sidecar:latest
             """
           }
 
-          docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+          docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
             sh """
               export DOCKER_BUILDKIT=1
-              docker push ts-dockerhub.lsst.org/obs_env_sidecar:latest
+              docker push rubincrb.lsst.org/obs_env_sidecar:latest
 
             """
           }
