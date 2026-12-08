@@ -25,13 +25,13 @@ pipeline {
             }
             steps {
                 script {
-                    docker.withRegistry("https://ts-dockerhub.lsst.org/", "nexus3-lsst_jenkins") {
+                    docker.withRegistry("https://rubincr.lsst.org/", "nexus3-lsst_jenkins") {
                         sh """
                             source cycle/cycle.env
                             docker compose --env-file cycle/cycle.env -f cycle/docker-compose.yaml build conda-builder-private
-                            docker push ts-dockerhub.lsst.org/conda_package_builder:\${CYCLE}\${rev}
-                            docker tag ts-dockerhub.lsst.org/conda_package_builder:\${CYCLE}\${rev} ts-dockerhub.lsst.org/conda_package_builder:latest
-                            docker push ts-dockerhub.lsst.org/conda_package_builder:latest
+                            docker push .lsst.org/conda_package_builder:\${CYCLE}\${rev}
+                            docker tag rubincr.lsst.org/conda_package_builder:\${CYCLE}\${rev} rubincr.lsst.org/conda_package_builder:latest
+                            docker push rubincr.lsst.org/conda_package_builder:latest
                         """
                     }
                 }
