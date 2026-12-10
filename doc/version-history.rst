@@ -8,6 +8,16 @@ Version History
 .. No new work should be required in order to complete this section.
 .. Below is an example of a_as_str vers_as_strion history format.
 
+Cycle 45 revision 3
+===================
+
+* Updated version of the following packages:
+
+  * ts_observatorystate
+
+* Added ts_observatorystate to the cycle build.
+* Updated LOVE view backup job build.
+
 Cycle 45 revision 2
 ===================
 
