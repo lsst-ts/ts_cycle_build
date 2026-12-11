@@ -1,5 +1,7 @@
 ARG cycle=develop
-FROM ts-dockerhub.lsst.org/deploy-env:${cycle}
+ARG hub
+
+FROM ${hub}/deploy-env:${cycle}
 
 ARG love_manager
 

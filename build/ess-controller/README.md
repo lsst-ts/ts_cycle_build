@@ -9,4 +9,4 @@ When running a container for the image, a Raspberry Pi with more memory than 1 G
 
 To start the container, issue
 
-docker run -it --name ess-controller --device /dev/ttyUSB0 --device /dev/ttyAMA0 --device /dev/ttyAMA1 --device /dev/ttyAMA2 --device /dev/ttyAMA3 --network host ts-dockerhub.lsst.org/ess-controller:<cycle>
+docker run -it --name ess-controller --device /dev/ttyUSB0 --device /dev/ttyAMA0 --device /dev/ttyAMA1 --device /dev/ttyAMA2 --device /dev/ttyAMA3 --network host rubincr.lsst.org/ess-controller:<cycle>
