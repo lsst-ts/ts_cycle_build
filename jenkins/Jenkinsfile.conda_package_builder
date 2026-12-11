@@ -29,7 +29,7 @@ pipeline {
                         sh """
                             source cycle/cycle.env
                             docker compose --env-file cycle/cycle.env -f cycle/docker-compose.yaml build conda-builder-private
-                            docker push .lsst.org/conda_package_builder:\${CYCLE}\${rev}
+                            docker push rubincr.lsst.org/conda_package_builder:\${CYCLE}\${rev}
                             docker tag rubincr.lsst.org/conda_package_builder:\${CYCLE}\${rev} rubincr.lsst.org/conda_package_builder:latest
                             docker push rubincr.lsst.org/conda_package_builder:latest
                         """
