@@ -8,6 +8,23 @@ Version History
 .. No new work should be required in order to complete this section.
 .. Below is an example of a_as_str vers_as_strion history format.
 
+Cycle 45 revision 4
+===================
+
+* Updated version of the following packages:
+
+  * ts_watcher
+  * ts_scheduler
+  * ts_mtdome
+  * ts_mtdomecom
+  * ts_eas
+  * ts_observatorystate
+  * ts_config_mtcalsys
+  * ts_config_ocs
+  * love_frontend
+  * ts_fbs_utils
+  * rubin_scheduler
+
 Cycle 45 revision 3
 ===================
 
